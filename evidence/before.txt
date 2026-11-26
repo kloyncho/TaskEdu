@@ -1,0 +1,18 @@
+test_empty_progress (test_taskedu.TaskEduTests.test_empty_progress) ... ERROR
+
+======================================================================
+ERROR: test_empty_progress (test_taskedu.TaskEduTests.test_empty_progress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/TaskEdu/tests/test_taskedu.py", line 53, in test_empty_progress
+    self.assertEqual(p.calculate_progress(self.db),0)
+                     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/mnt/data/TaskEdu/models.py", line 72, in calculate_progress
+    return round((counts['done'] or 0) / counts['total'] * 100)
+                 ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+----------------------------------------------------------------------
+Ran 1 test in 0.138s
+
+FAILED (errors=1)

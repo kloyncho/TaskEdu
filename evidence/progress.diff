@@ -1,0 +1,11 @@
+--- models.py (before)
++++ models.py (after)
+@@ -69,6 +69,8 @@
+ 
+     def calculate_progress(self, db):
+         counts = db.execute('SELECT COUNT(*) total, SUM(status = ?) done FROM tasks WHERE project_id=?', ('Виконано', self.id)).fetchone()
++        if counts['total'] == 0:
++            return 0
+         return round((counts['done'] or 0) / counts['total'] * 100)
+ 
+ 

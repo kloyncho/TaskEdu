@@ -1,0 +1,19 @@
+test_create_project_and_persistence (test_taskedu.TaskEduTests.test_create_project_and_persistence) ... ok
+test_csrf (test_taskedu.TaskEduTests.test_csrf) ... ok
+test_empty_progress (test_taskedu.TaskEduTests.test_empty_progress) ... ok
+test_invalid_assignee (test_taskedu.TaskEduTests.test_invalid_assignee) ... ok
+test_invalid_due_date (test_taskedu.TaskEduTests.test_invalid_due_date) ... ok
+test_login_and_logout (test_taskedu.TaskEduTests.test_login_and_logout) ... ok
+test_member_duplicate (test_taskedu.TaskEduTests.test_member_duplicate) ... ok
+test_nonmember_denied (test_taskedu.TaskEduTests.test_nonmember_denied) ... ok
+test_password_recovery_once (test_taskedu.TaskEduTests.test_password_recovery_once) ... ok
+test_task_status_history_and_progress (test_taskedu.TaskEduTests.test_task_status_history_and_progress) ... ok
+test_teacher_read_only (test_taskedu.TaskEduTests.test_teacher_read_only) ... ok
+test_unauthenticated_denied (test_taskedu.TaskEduTests.test_unauthenticated_denied) ... ok
+test_wrong_password (test_taskedu.TaskEduTests.test_wrong_password) ... ok
+test_xss_escaped (test_taskedu.TaskEduTests.test_xss_escaped) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.999s
+
+OK

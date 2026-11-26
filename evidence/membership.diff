@@ -1,0 +1,43 @@
+--- app.py (before)
++++ app.py (after)
+@@ -17,6 +17,13 @@
+     return escape(str(value), quote=True)
+ 
+ 
++def is_member(db, project_id, student_id):
++    return db.execute(
++        "SELECT 1 FROM members WHERE project_id=? AND student_id=?",
++        (project_id, student_id),
++    ).fetchone() is not None
++
++
+ def field(form, key, limit=120):
+     value = form.get(key, '').strip()
+     if not value or len(value) > limit:
+@@ -122,7 +129,7 @@
+                     return redirect(f'/project/{p}')
+                 p_id = int(field(form,'project_id'))
+                 project = get_project(db,p_id)
+-                if not project or not db.execute('SELECT 1 FROM members WHERE project_id=? AND student_id=?',(p_id,user.id)).fetchone():
++                if not project or not is_member(db, p_id, user.id):
+                     return page('Немає доступу', '403 Forbidden')
+                 if path == '/members':
+                     member = db.execute("SELECT id FROM users WHERE email=? AND role='student'",(field(form,'email').lower(),)).fetchone()
+@@ -135,7 +142,7 @@
+                     if due > project.deadline:
+                         raise ValueError('Термін задачі пізніше дедлайну проєкту')
+                     assignee = int(field(form,'assignee'))
+-                    if not db.execute('SELECT 1 FROM members WHERE project_id=? AND student_id=?',(p_id,assignee)).fetchone():
++                    if not is_member(db, p_id, assignee):
+                         raise ValueError('Виконавець не є учасником проєкту')
+                     user.create_task(db,p_id,field(form,'title'),due,assignee)
+                 elif path == '/status':
+@@ -157,7 +164,7 @@
+                 project = get_project(db,p_id)
+                 if not project:
+                     return page('Проєкт не знайдено','404 Not Found')
+-                if isinstance(user,Student) and not db.execute('SELECT 1 FROM members WHERE project_id=? AND student_id=?',(p_id,user.id)).fetchone():
++                if isinstance(user,Student) and not is_member(db, p_id, user.id):
+                     return page('Немає доступу','403 Forbidden')
+                 return page(self.dashboard(db,user,project,csrf))
+             return page('Сторінку не знайдено','404 Not Found')

@@ -1,0 +1,1 @@
+WSGI demo PASS: project, member, 4 tasks, 2 completed, 50% progress; teacher read-only. Actual HTML rendered in Chromium (offline).
